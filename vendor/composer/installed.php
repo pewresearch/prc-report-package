@@ -3,7 +3,7 @@
         'name' => 'pewresearch/prc-report-package',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => 'efd362977d019dcee43810240483c471696f5dd8',
+        'reference' => 'c14dda8d8410c44e235d459426b61ba5f22010bf',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'pewresearch/prc-report-package' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => 'efd362977d019dcee43810240483c471696f5dd8',
+            'reference' => 'c14dda8d8410c44e235d459426b61ba5f22010bf',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

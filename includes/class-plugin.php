@@ -77,6 +77,7 @@ class Plugin {
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-relationship-manager.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-wp-admin.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-distributor.php';
+		require_once plugin_dir_path( __DIR__ ) . '/includes/class-share-a-draft-bridge.php';
 	}
 
 	/**
@@ -90,6 +91,7 @@ class Plugin {
 		new Relationship_Manager( $this->get_loader() );
 		new WP_Admin( $this->get_loader() );
 		new Distributor( $this->get_loader() );
+		new Share_A_Draft_Bridge( $this->get_loader() );
 
 		// Initialize blocks.
 		wp_register_block_metadata_collection(

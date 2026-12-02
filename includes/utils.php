@@ -101,6 +101,37 @@ function is_report_package( int $post_id ) {
 }
 
 /**
+ * Get the chapter post IDs listed on a package parent, in listed order.
+ *
+ * The parent's `multiSectionReport` meta is the authority for membership.
+ * `post_parent` on a chapter is set later by an async job, so never use it to
+ * decide what belongs to a package.
+ *
+ * @param int $parent_id Package parent post ID.
+ * @return int[]
+ */
+function get_chapter_ids( int $parent_id ): array {
+	$chapters = get_post_meta( $parent_id, Rest_API::$package_chapters_meta_key, true );
+
+	if ( is_array( $chapters ) && isset( $chapters['key'], $chapters['postId'] ) ) {
+		$chapters = array( $chapters );
+	}
+	if ( ! is_array( $chapters ) ) {
+		return array();
+	}
+
+	$ids = array();
+	foreach ( $chapters as $chapter ) {
+		$chapter_id = is_array( $chapter ) ? (int) ( $chapter['postId'] ?? 0 ) : 0;
+		if ( $chapter_id > 0 && $chapter_id !== $parent_id ) {
+			$ids[] = $chapter_id;
+		}
+	}
+
+	return array_values( array_unique( $ids ) );
+}
+
+/**
  * Get the report pacakge materials for a given post.
  *
  * @param mixed $post_id The post id.

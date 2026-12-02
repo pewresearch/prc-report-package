@@ -22,6 +22,7 @@ import { ProvidePostReportPackage } from './context';
 import ChaptersPanel from './chapters';
 import MaterialsPanel from './materials';
 import PrePublishPanel from './pre-publish-panel';
+import ShareADraftNotice from './share-a-draft-notice';
 
 const PLUGIN_NAME = 'prc-platform-post-report-package';
 
@@ -78,6 +79,7 @@ function ReportPackagePanel() {
 				</ProvidePostReportPackage>
 			</PluginSidebar>
 			{!isChildPost && <PrePublishPanel {...{ postType, postId }} />}
+			{!isChildPost && <ShareADraftNotice postId={postId} />}
 		</Fragment>
 	);
 }
