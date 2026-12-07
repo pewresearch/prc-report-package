@@ -78,6 +78,7 @@ class Plugin {
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-wp-admin.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-distributor.php';
 		require_once plugin_dir_path( __DIR__ ) . '/includes/class-share-a-draft-bridge.php';
+		require_once plugin_dir_path( __DIR__ ) . '/includes/class-content-for-agents-integration.php';
 	}
 
 	/**
@@ -92,6 +93,10 @@ class Plugin {
 		new WP_Admin( $this->get_loader() );
 		new Distributor( $this->get_loader() );
 		new Share_A_Draft_Bridge( $this->get_loader() );
+
+		if ( defined( 'CONTENT_FOR_AGENTS_FILE' ) ) {
+			new Content_For_Agents_Integration( $this->get_loader() );
+		}
 
 		// Initialize blocks.
 		wp_register_block_metadata_collection(
@@ -157,6 +162,7 @@ class Plugin {
 	 */
 	public function register_schema_seo_filters() {
 		// Register schema SEO filter for report packages.
+		// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar -- Disabled hook kept for reference.
 		// $this->loader->add_filter( 'prc_schema_seo_schema_type_default', $this, 'set_report_package_schema_type', 20, 3 );
 	}
 
